@@ -1,0 +1,27 @@
+[Unit]
+Description=File Filter Service - Автоматическая сортировка файлов
+After=network.target
+
+[Service]
+Type=simple
+User=your_username
+Group=your_username
+WorkingDirectory=/opt/file_filter
+ExecStart=/usr/bin/python3 /opt/file_filter/main.py --config /etc/file_filter/config.json --log /var/log/file_filter/file_filter.log
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=file_filter
+
+# Безопасность
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/log/file_filter /etc/file_filter /home/your_username
+
+# Лимиты
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
